@@ -10,7 +10,7 @@
       </div>
       <div class="hero-visual" aria-hidden="true">
         @if (featuredProducts()[0]; as product) {
-          @if (product.imagenUrl) { <img [src]="product.imagenUrl" alt="" fetchpriority="high"> }
+          @if (product.imagenUrl) { <img [src]="product.imagenUrl" alt="" width="420" height="290" fetchpriority="high"> }
         }
         <span class="hero-visual-label">Ideas para tu hogar</span>
       </div>

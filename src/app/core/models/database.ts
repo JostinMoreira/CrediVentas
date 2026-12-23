@@ -76,6 +76,8 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      record_sale_payment: { Args: { p_sale_id: string; p_installment: number }; Returns: undefined }
+      sales_overview: { Args: { p_page?: number; p_search?: string; p_filter?: string }; Returns: Json }
       catalog_categories: {
         Args: never
         Returns: {

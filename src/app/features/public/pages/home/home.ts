@@ -36,10 +36,12 @@ export class HomeComponent implements OnInit {
   private request = 0;
   private debounce: ReturnType<typeof setTimeout> | undefined;
   private realtimeRefresh: ReturnType<typeof setTimeout> | undefined;
+  private refreshTimer: ReturnType<typeof setInterval> | undefined;
   constructor() {
     this.destroyRef.onDestroy(() => {
       clearTimeout(this.debounce);
       clearTimeout(this.realtimeRefresh);
+      clearInterval(this.refreshTimer);
     });
   }
   async ngOnInit(): Promise<void> {
@@ -58,6 +60,10 @@ export class HomeComponent implements OnInit {
       }, 150);
     });
     this.destroyRef.onDestroy(unsubscribe);
+    const refreshVisible = () => { if (document.visibilityState === 'visible') { void this.loadCategories(); void this.loadProducts(); } };
+    document.addEventListener('visibilitychange', refreshVisible);
+    this.refreshTimer = setInterval(refreshVisible, 30000);
+    this.destroyRef.onDestroy(() => document.removeEventListener('visibilitychange', refreshVisible));
     void this.loadCategories();
     const [, featuredResult] = await Promise.allSettled([
       this.loadProducts(),

@@ -2,7 +2,7 @@
   <a class="product-link" [routerLink]="['/producto', product.id]">
     <div class="card-img-container">
       @if (product.imagenUrl && !imageFailed()) {
-        <img [src]="product.imagenUrl" alt="" [attr.loading]="priority ? 'eager' : 'lazy'" [attr.fetchpriority]="priority ? 'high' : null" decoding="async" width="400" height="400" (error)="onImageError()">
+        <img [src]="imageUrl()" alt="" [attr.loading]="priority ? 'eager' : 'lazy'" [attr.fetchpriority]="priority ? 'high' : null" decoding="async" width="400" height="400" (error)="onImageError()">
       } @else { <div class="image-placeholder">Imagen no disponible</div> }
     </div>
     <div class="card-content">

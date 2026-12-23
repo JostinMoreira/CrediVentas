@@ -11,9 +11,9 @@ export class ProductService {
 
   subscribeToChanges(onChange: () => void): () => void {
     const channel = this.supabaseService.client
-      .channel('public-productos-changes')
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'productos' }, onChange)
-      .subscribe();
+      .channel('catalog-invalidation')
+      .on('broadcast', { event: 'changed' }, onChange)
+      .subscribe(status => { if (status === 'SUBSCRIBED') onChange(); });
     return () => { void this.supabaseService.client.removeChannel(channel); };
   }
 

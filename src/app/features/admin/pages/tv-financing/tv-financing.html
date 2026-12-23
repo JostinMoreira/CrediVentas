@@ -8,14 +8,14 @@
   @if (notice()) { <p class="message" role="status">{{ notice() }}</p> }
 
   <section class="summary" aria-label="Resumen de ventas">
-    <article class="summary-card"><span>Ventas registradas</span><strong>{{ sales().length }}</strong><small>Total de ventas</small></article>
+    <article class="summary-card"><span>Ventas registradas</span><strong>{{ summary().total }}</strong><small>Total de ventas</small></article>
     <article class="summary-card"><span>Ventas a crédito</span><strong>{{ credit() }}</strong><small>Con seguimiento de cuotas</small></article>
     <article class="summary-card"><span>Al día</span><strong>{{ current() }}</strong><small>Créditos sin atraso</small></article>
     <article class="summary-card alert"><span>Con atraso</span><strong>{{ overdue() }}</strong><small>Requieren seguimiento</small></article>
   </section>
 
   <section class="portfolio" aria-labelledby="portfolio-title">
-    <div class="section-heading"><h2 id="portfolio-title">Productos vendidos</h2><span>{{ filtered().length }} resultados</span></div>
+    <div class="section-heading"><h2 id="portfolio-title">Productos vendidos</h2><span>{{ total() }} resultados</span></div>
     <div class="toolbar">
       <label class="search-field" for="sale-search"><span>Buscar venta</span><input id="sale-search" type="search" placeholder="Producto, modelo o cliente" [value]="query()" (input)="setQuery($event)"></label>
       <div class="filters" role="group" aria-label="Filtrar ventas">
@@ -42,11 +42,12 @@
         </tbody>
       </table>
     </div>
+    <nav class="pagination" aria-label="Páginas de ventas"><button class="button-link" type="button" [disabled]="page() === 0 || loading()" (click)="changePage(-1)">Anterior</button><span>Página {{ page() + 1 }}</span><button class="button-link" type="button" [disabled]="(page() + 1) * 50 >= total() || loading()" (click)="changePage(1)">Siguiente</button></nav>
   </section>
 
   @if (selected(); as sale) {
     <div class="detail-backdrop" (click)="selected.set(null)"></div>
-    <aside class="detail-panel" role="dialog" aria-modal="true" [attr.aria-label]="'Detalle de ' + sale.product_name">
+    <aside appModalFocus (modalClose)="selected.set(null)" class="detail-panel" role="dialog" aria-modal="true" [attr.aria-label]="'Detalle de ' + sale.product_name">
       <div class="detail-top"><span class="eyebrow">Detalle de venta</span><button type="button" aria-label="Cerrar detalle" (click)="selected.set(null)">✕</button></div>
       <h2>{{ sale.product_name }}</h2><p class="text-muted">{{ sale.customer_name }}</p>
       <dl><div><dt>Modelo</dt><dd>{{ sale.model || 'No indicado' }}</dd></div><div><dt>Número de serie</dt><dd>{{ sale.serial_number || 'No indicado' }}</dd></div><div><dt>Fecha de venta</dt><dd>{{ sale.sold_at | date:'dd MMM yyyy':'':'es-EC' }}</dd></div><div><dt>Valor total</dt><dd>{{ sale.total_amount | currency:'USD':'symbol':'1.2-2':'es-EC' }}</dd></div><div><dt>Forma de pago</dt><dd>{{ sale.payment_type === 'credito' ? 'Crédito' : 'Contado' }} · {{ sale.payment_method }}</dd></div>
@@ -59,7 +60,7 @@
 
   @if (showForm()) {
     <div class="detail-backdrop" (click)="closeForm()"></div>
-    <section class="detail-panel sale-form-panel" role="dialog" aria-modal="true" aria-label="Registrar venta">
+    <section appModalFocus (modalClose)="closeForm()" class="detail-panel sale-form-panel" role="dialog" aria-modal="true" aria-label="Registrar venta">
       <div class="detail-top"><span class="eyebrow">Nueva venta</span><button type="button" aria-label="Cerrar formulario" (click)="closeForm()">✕</button></div>
       <h2>Registrar producto vendido</h2>
       @if (error()) { <p class="message error" role="alert">{{ error() }}</p> }
