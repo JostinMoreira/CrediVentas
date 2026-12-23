@@ -12,6 +12,7 @@ import { environment } from '../../../../environments/environment';
 export class NavbarComponent implements OnInit {
   readonly whatsappUrl = 'https://wa.me/' + environment.whatsappPhone;
   readonly darkMode = signal(false);
+  readonly menuOpen = signal(false);
 
   ngOnInit(): void {
     let enabled = globalThis.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false;

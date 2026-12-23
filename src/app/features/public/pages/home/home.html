@@ -5,7 +5,7 @@
       <div class="hero-copy">
         <span class="hero-kicker">CrediVentas · Catálogo</span>
         <h1 id="hero-title">Buenas ideas para<br>tu día a día.</h1>
-        <p>Descubre tecnología y electrodomésticos en un catálogo pensado para ti.</p>
+        <p>Tecnología y electrodomésticos pensados para ti.</p>
         <a class="hero-button" href="#catalogo">Explorar catálogo <span aria-hidden="true">→</span></a>
       </div>
       <div class="hero-visual" aria-hidden="true">
@@ -25,11 +25,11 @@
         }
       </div>
       @if (categoryError()) { <p class="message">{{ categoryError() }} <button class="text-link" (click)="loadCategories()">Reintentar categorías</button></p> }
-      <div class="section-heading products-heading">
-        <h2>Productos para ti</h2>
-        <button class="all-products" type="button" (click)="clearFilters()">Ver catálogo completo <span aria-hidden="true">→</span></button>
-      </div>
       <div class="catalog-search"><label for="catalog-search">Buscar productos</label><input id="catalog-search" type="search" maxlength="120" placeholder="¿Qué estás buscando?" [value]="searchTerm()" (input)="setSearchTerm($event)"></div>
+      <div class="section-heading products-heading">
+        <h2>{{ selectedCategory() || 'Productos para ti' }}</h2>
+        <button class="all-products" type="button" (click)="clearFilters()">Ver todo <span aria-hidden="true">→</span></button>
+      </div>
       @if (searchTerm() || selectedCategory()) { <button class="text-link clear-filters" (click)="clearFilters()">Limpiar filtros</button> }
       <p class="results-count" role="status">{{ isLoading() ? 'Buscando productos…' : total() + ' productos encontrados' }}</p>
       <div [attr.aria-busy]="isLoading()">

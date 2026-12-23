@@ -18,6 +18,15 @@
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></svg>
         }
       </button>
+      <button class="menu-toggle" type="button" aria-controls="mobile-menu" [attr.aria-expanded]="menuOpen()" [attr.aria-label]="menuOpen() ? 'Cerrar menú' : 'Abrir menú'" (click)="menuOpen.set(!menuOpen())">☰</button>
     </div>
+    @if (menuOpen()) {
+      <div class="mobile-menu" id="mobile-menu">
+        <a routerLink="/" (click)="menuOpen.set(false)">Inicio</a>
+        <a routerLink="/" fragment="catalogo" (click)="menuOpen.set(false)">Catálogo</a>
+        <a routerLink="/" fragment="nosotros" (click)="menuOpen.set(false)">Nosotros</a>
+        <a [href]="whatsappUrl" target="_blank" rel="noopener noreferrer" (click)="menuOpen.set(false)">Hablar por WhatsApp</a>
+      </div>
+    }
   </div>
 </nav>

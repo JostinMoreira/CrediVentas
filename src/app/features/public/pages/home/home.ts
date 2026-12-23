@@ -9,7 +9,7 @@ import { Product, ProductService } from '../../../../core/services/product';
 
 @Component({
   selector: 'app-home', standalone: true, imports: [NavbarComponent, Footer, ProductCard],
-  templateUrl: './home.html', styleUrls: ['./home.scss'],
+  templateUrl: './home.html', styleUrls: ['./home.scss', './home-mobile.scss'],
 })
 export class HomeComponent implements OnInit {
   private readonly service = inject(ProductService);

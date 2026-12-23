@@ -1,0 +1,22 @@
+@media (max-width: 767px) {
+  .hero { padding-top: 12px; }
+  .hero-panel { position: relative; display: block; min-height: 280px; padding: 22px 20px; border-radius: 20px; }
+  .hero-copy { position: relative; z-index: 1; }
+  .hero-kicker { font-size: .625rem; }
+  .hero h1 { margin: 16px 0 22px; font-size: clamp(1.45rem, 6.4vw, 1.75rem); line-height: 1.16; }
+  .hero p { max-width: 200px; font-size: .75rem; line-height: 1.5; }
+  .hero-button { margin-top: 24px; padding-inline: 16px; font-size: .75rem; }
+  .hero-visual { position: absolute; right: 20px; bottom: 30px; width: 30%; min-height: 118px; border-radius: 14px; }
+  .hero-visual img { height: 118px; padding: 8px; }
+  .hero-visual-label { display: none; }
+  .explore-section { padding-block: 32px 64px; }
+  .category-heading h2, .products-heading h2 { font-size: 1.25rem; }
+  .category-heading p { font-size: .75rem; }
+  .category-filter { min-height: 44px; padding-inline: 14px; font-size: .7rem; }
+  .catalog-search { margin-top: 20px; }
+  .catalog-search label { font-size: .8rem; }
+  .products-heading { margin-top: 24px; margin-bottom: 0; }
+  .results-count { font-size: .75rem; }
+  .categories-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+}
+@media (max-width: 350px) { .hero-visual { display: none; } .hero p { max-width: none; } }
