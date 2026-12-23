@@ -1,5 +1,6 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { RouterModule } from '@angular/router';
+import { environment } from '../../../../environments/environment';
 
 @Component({
   selector: 'app-navbar',
@@ -9,6 +10,7 @@ import { RouterModule } from '@angular/router';
   styleUrls: ['./navbar.scss']
 })
 export class NavbarComponent implements OnInit {
+  readonly whatsappUrl = 'https://wa.me/' + environment.whatsappPhone;
   readonly darkMode = signal(false);
 
   ngOnInit(): void {

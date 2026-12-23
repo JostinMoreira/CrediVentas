@@ -1,7 +1,7 @@
 :host { display: block; min-width: 0; }
 .card { display: flex; flex-direction: column; height: 100%; overflow: hidden; border: 1px solid var(--color-border); border-radius: 18px; background: var(--color-card); color: var(--color-foreground); }
 .product-link { display: flex; flex-direction: column; flex: 1; color: inherit; }
-.card-img-container { aspect-ratio: 1; margin: 10px 10px 0; overflow: hidden; border-radius: 12px; background: var(--color-muted); img { display: block; width: 100%; height: 100%; object-fit: contain; padding: 12px; } }
+.card-img-container { aspect-ratio: 281 / 230; margin: 12px 12px 0; overflow: hidden; border-radius: 12px; background: var(--color-muted); img { display: block; width: 100%; height: 100%; object-fit: contain; padding: 12px; } }
 .image-placeholder { display: grid; place-items: center; height: 100%; padding: 12px; color: var(--color-muted-foreground); font-size: .875rem; text-align: center; }
 .card-content { padding: 12px; }
 .category-label { display: block; margin-bottom: 8px; font-size: .65rem; color: var(--color-primary); font-weight: 700; letter-spacing: .05em; text-transform: uppercase; overflow-wrap: anywhere; }
@@ -9,6 +9,6 @@
 .card-price { margin: 0; color: var(--color-primary); font-size: 1.1rem; font-weight: 800; }
 .card-actions { display: grid; gap: 8px; padding: 0 12px 12px; }
 .details-link { display: flex; min-height: 44px; align-items: center; color: var(--color-accent); text-decoration: underline; font-size: .875rem; font-weight: 700; }
-.whatsapp { font-size: .85rem; padding-inline: 8px; }
+.whatsapp { background: #10233b !important; color: #fff; border-radius: 999px; font-size: .75rem; padding-inline: 8px; }
 @media (min-width: 768px) { .card-content { padding: 16px; } .card-actions { padding: 0 16px 16px; }.card-price { font-size: 1.3rem; } }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) { .card { transition: box-shadow 180ms; }.card:hover { box-shadow: 0 8px 24px #0f172a14; } }

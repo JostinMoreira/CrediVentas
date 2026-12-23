@@ -1,10 +1,13 @@
 <nav class="navbar glass-card">
   <div class="container navbar-container">
     <a routerLink="/" class="logo">
-      <span>Credi</span>Ventas
+      <span>credi</span>ventas
     </a>
     <div class="nav-actions">
-      <a routerLink="/" fragment="catalogo" class="nav-link catalog-link">Explorar catálogo</a>
+      <a routerLink="/" class="nav-link">Inicio</a>
+      <a routerLink="/" fragment="catalogo" class="nav-link catalog-link">Catálogo</a>
+      <a routerLink="/" fragment="nosotros" class="nav-link">Nosotros</a>
+      <a class="contact-link" [href]="whatsappUrl" target="_blank" rel="noopener noreferrer">Hablar por WhatsApp</a>
       <button class="theme-toggle" type="button" (click)="toggleTheme()"
         [attr.aria-label]="darkMode() ? 'Activar modo claro' : 'Activar modo oscuro'"
         [attr.title]="darkMode() ? 'Activar modo claro' : 'Activar modo oscuro'"

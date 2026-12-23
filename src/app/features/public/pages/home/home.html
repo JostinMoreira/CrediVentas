@@ -16,35 +16,20 @@
       </div>
     </div>
   </section>
-  <section class="featured-section container" aria-labelledby="featured-title">
-    <div class="section-heading">
-      <div>
-        <span class="section-kicker">Para tu hogar y el campo</span>
-        <h2 id="featured-title">{{ hasEditorialSelection() ? 'Productos destacados' : 'Productos para ti' }}</h2>
-        <p>{{ hasEditorialSelection() ? 'Una selección de nuestro catálogo para ti.' : 'Encuentra tu próximo artículo y consúltanos por WhatsApp.' }}</p>
-      </div>
-      <a class="text-link" href="#catalogo">Explorar catálogo <span aria-hidden="true">↓</span></a>
-    </div>
-    @if (featuredLoading()) {
-      <div class="categories-grid" aria-hidden="true">
-        @for (slot of skeletonSlots; track slot) { <div class="loading-card"><div class="loading-image skeleton"></div><div class="loading-copy skeleton"></div></div> }
-      </div>
-    } @else if (featuredProducts().length) {
-      <div class="categories-grid">@for (product of featuredProducts(); track product.id; let first = $first) { <app-product-card [product]="product" [priority]="first" /> }</div>
-    }
-  </section>
   <section class="explore-section" id="catalogo" aria-labelledby="catalog-title">
     <div class="container">
-      <div class="section-heading">
-        <div><span class="section-kicker">Encuentra lo que buscas</span><h2 id="catalog-title">Explora el catálogo</h2><p>Busca por nombre, descripción o categoría.</p></div>
-        <div class="catalog-search"><label for="catalog-search">Buscar productos</label><input id="catalog-search" type="search" maxlength="120" placeholder="¿Qué estás buscando?" [value]="searchTerm()" (input)="setSearchTerm($event)"></div>
-      </div>
+      <div class="category-heading"><h2 id="catalog-title">Explora por categoría</h2><p>Encuentra lo que estás buscando</p></div>
       <div class="category-filters" role="group" aria-label="Filtrar por categoría">
         @for (category of categoryOptions; track category) {
           <button class="category-filter" [class.active]="selectedCategory() === category" [attr.aria-pressed]="selectedCategory() === category" (click)="selectCategory(category)">{{ category }}</button>
         }
       </div>
       @if (categoryError()) { <p class="message">{{ categoryError() }} <button class="text-link" (click)="loadCategories()">Reintentar categorías</button></p> }
+      <div class="section-heading products-heading">
+        <h2>Productos para ti</h2>
+        <button class="all-products" type="button" (click)="clearFilters()">Ver catálogo completo <span aria-hidden="true">→</span></button>
+      </div>
+      <div class="catalog-search"><label for="catalog-search">Buscar productos</label><input id="catalog-search" type="search" maxlength="120" placeholder="¿Qué estás buscando?" [value]="searchTerm()" (input)="setSearchTerm($event)"></div>
       @if (searchTerm() || selectedCategory()) { <button class="text-link clear-filters" (click)="clearFilters()">Limpiar filtros</button> }
       <p class="results-count" role="status">{{ isLoading() ? 'Buscando productos…' : total() + ' productos encontrados' }}</p>
       <div [attr.aria-busy]="isLoading()">
