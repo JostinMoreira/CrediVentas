@@ -37,7 +37,7 @@
       </div>
       <div class="detail-copy">
         <span class="category">{{ product.categoria }}</span><h1>{{ product.nombre }}</h1>
-        <p class="price">{{ product.precio | currency:'USD':'symbol':'1.2-2':'es-EC' }}</p>
+        <p class="price"><span class="price-label">Precio en efectivo</span> {{ product.precio | currency:'USD':'symbol':'1.2-2':'es-EC' }}</p>
         @if (product.descripcion) { <p class="description">{{ product.descripcion }}</p> }
         <a class="whatsapp-link" [href]="whatsappUrl()" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
       </div>

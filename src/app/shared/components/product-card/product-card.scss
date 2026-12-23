@@ -7,6 +7,7 @@
 .category-label { display: block; margin-bottom: 8px; font-size: .65rem; color: var(--color-primary); font-weight: 700; letter-spacing: .05em; text-transform: uppercase; overflow-wrap: anywhere; }
 .card-title { font-size: 1rem; line-height: 1.4; font-weight: 700; margin-bottom: 10px; overflow-wrap: anywhere; }
 .card-price { margin: 0; color: var(--color-primary); font-size: 1.1rem; font-weight: 800; }
+.price-label { display: block; color: var(--color-muted-foreground); font-size: .75rem; font-weight: 600; }
 .card-actions { display: grid; gap: 8px; padding: 0 12px 12px; }
 .details-link { display: flex; min-height: 44px; align-items: center; color: var(--color-accent); text-decoration: underline; font-size: .875rem; font-weight: 700; }
 .whatsapp { background: #10233b !important; color: #fff; border-radius: 999px; font-size: .75rem; padding-inline: 8px; }

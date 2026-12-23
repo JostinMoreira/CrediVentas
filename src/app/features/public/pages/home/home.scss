@@ -17,10 +17,7 @@
   .hero-visual { background: #243a54; }
   .hero-visual-label { background: #15263b; color: #e5edf7; }
 }
-.section-heading { display: flex; flex-direction: column; gap: 16px; margin-bottom: 24px;
-  h1, h2 { margin-block: 8px; font-size: clamp(1.85rem,4vw,3rem); line-height: 1.1; letter-spacing: -.035em; }
-  p { margin: 0; color: var(--color-muted-foreground); line-height: 1.6; }
-}
+.section-heading { display: flex; gap: 16px; margin-bottom: 24px; }
 .categories-grid { display: grid; grid-template-columns: minmax(0,1fr); gap: 16px; }
 .explore-section { padding-block: 42px 80px; scroll-margin-top: 110px; }
 .category-heading h2, .products-heading h2 { margin: 0; font-size: 1.7rem; letter-spacing: -.025em; }

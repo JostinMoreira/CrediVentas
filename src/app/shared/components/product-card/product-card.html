@@ -9,7 +9,7 @@
       <span class="category-label">{{ product.categoria }}</span>
       @if (headingLevel === 2) { <h2 class="card-title">{{ product.nombre }}</h2> }
       @else { <h3 class="card-title">{{ product.nombre }}</h3> }
-      <p class="card-price">{{ product.precio | currency:'USD':'symbol':'1.2-2':'es-EC' }}</p>
+      <p class="card-price"><span class="price-label">Precio en efectivo</span> {{ product.precio | currency:'USD':'symbol':'1.2-2':'es-EC' }}</p>
     </div>
   </a>
   <div class="card-actions">
