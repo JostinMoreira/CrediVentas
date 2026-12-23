@@ -7,6 +7,8 @@ import { IMAGE_TYPES, UploadService } from '../../../../core/services/upload';
 import { UiButtonComponent } from '../../../../shared/ui/ui-button/ui-button';
 import { UiInputComponent } from '../../../../shared/ui/ui-input/ui-input';
 
+type GalleryImage = { kind: 'existing'; url: string } | { kind: 'new'; file: File; url: string };
+
 @Component({
   selector: 'app-product-form', standalone: true,
   imports: [ReactiveFormsModule, RouterLink, UiButtonComponent, UiInputComponent],
@@ -43,6 +45,7 @@ export class ProductFormComponent implements OnInit {
   });
   readonly selectedFiles = signal<File[]>([]);
   readonly existingImages = signal<string[]>([]);
+  readonly gallery = signal<GalleryImage[]>([]);
   readonly isSubmitting = signal(false);
   readonly isEditMode = signal(false);
   readonly isLoadingProduct = signal(false);
@@ -53,6 +56,9 @@ export class ProductFormComponent implements OnInit {
   private originalImages: string[] = [];
   productId = crypto.randomUUID() as string;
   private attemptedSave = false;
+
+  constructor() { this.destroyRef.onDestroy(() => this.releasePreviews()); }
+  private releasePreviews(): void { for (const image of this.gallery()) if (image.kind === 'new') URL.revokeObjectURL(image.url); }
 
   async ngOnInit(): Promise<void> {
     const id = this.route.snapshot.paramMap.get('id');
@@ -80,6 +86,8 @@ export class ProductFormComponent implements OnInit {
       });
       this.originalImages = productImages(product);
       this.existingImages.set([...this.originalImages]);
+      this.releasePreviews();
+      this.gallery.set(this.originalImages.map(url => ({ kind: 'existing' as const, url })));
     } catch { this.loadError.set('No se pudo cargar el producto. Revisa tu conexión e inténtalo de nuevo.'); }
     finally { this.isLoadingProduct.set(false); }
   }
@@ -88,14 +96,30 @@ export class ProductFormComponent implements OnInit {
     const files = Array.from(input.files ?? []);
     try {
       this.uploadService.validateFiles(files);
-      if (files.length + this.existingImages().length > PRODUCT_LIMITS.images) throw new Error('Conserva como máximo 10 imágenes en total.');
-      this.selectedFiles.set(files); this.error.set('');
+      if (files.length + this.gallery().length > PRODUCT_LIMITS.images) throw new Error('Conserva como máximo 10 imágenes en total.');
+      this.gallery.update(images => [...images, ...files.map(file => ({ kind: 'new' as const, file, url: URL.createObjectURL(file) }))]);
+      this.syncImages(); this.error.set(''); input.value = '';
     } catch (error) {
-      input.value = ''; this.selectedFiles.set([]);
+      input.value = '';
       this.error.set(error instanceof Error ? error.message : 'No se pudieron seleccionar las imágenes.');
     }
   }
   removeExistingImage(index: number): void { this.existingImages.update(images => images.filter((_, i) => i !== index)); }
+  private syncImages(): void {
+    this.selectedFiles.set(this.gallery().filter((image): image is Extract<GalleryImage, { kind: 'new' }> => image.kind === 'new').map(image => image.file));
+    this.existingImages.set(this.gallery().filter((image): image is Extract<GalleryImage, { kind: 'existing' }> => image.kind === 'existing').map(image => image.url));
+  }
+  moveImage(index: number, target: number): void {
+    if (target < 0 || target >= this.gallery().length) return;
+    this.gallery.update(images => { const result = [...images]; const [image] = result.splice(index, 1); result.splice(target, 0, image); return result; });
+    this.syncImages();
+  }
+  removeImage(index: number): void {
+    const image = this.gallery()[index];
+    if (image?.kind === 'new') URL.revokeObjectURL(image.url);
+    this.gallery.update(images => images.filter((_, i) => i !== index));
+    this.syncImages();
+  }
   isFieldInvalid(name: keyof typeof this.productForm.controls): boolean {
     const field = this.productForm.controls[name];
     return field.invalid && (field.touched || field.dirty);
@@ -141,7 +165,8 @@ export class ProductFormComponent implements OnInit {
       this.attemptedSave = true;
       this.status.set(this.selectedFiles().length ? 'Preparando y subiendo imágenes…' : 'Guardando producto…');
       uploaded.push(...await this.uploadService.uploadProductImages(this.selectedFiles()));
-      const images = [...this.existingImages(), ...uploaded];
+      let uploadedIndex = 0;
+      const images = this.gallery().map(image => image.kind === 'existing' ? image.url : uploaded[uploadedIndex++]);
       const input: ProductInput = {
         nombre: values.nombre, categoria: values.categoria, precio: Number(values.precio), estado: values.estado,
         descripcion: values.descripcion, especificaciones: specifications, imagenUrl: images[0], imagenes: images,

@@ -11,7 +11,7 @@ describe('Catalog behavior', () => {
   beforeEach(async () => {
     vi.clearAllMocks(); getPage.mockResolvedValue({ products: [], total: 0 }); getCategories.mockResolvedValue(['Hogar']);
     TestBed.configureTestingModule({ imports: [HomeComponent], providers: [
-      provideRouter([]), { provide: ProductService, useValue: { getPage, getCategories } },
+      provideRouter([]), { provide: ProductService, useValue: { getPage, getCategories, subscribeToChanges: () => () => {} } },
     ] });
     fixture = TestBed.createComponent(HomeComponent); await fixture.whenStable();
   });

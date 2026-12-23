@@ -23,6 +23,7 @@ export class HomeComponent implements OnInit {
   readonly featuredLoading = signal(true);
   readonly hasEditorialSelection = signal(false);
   readonly categories = signal<string[]>([]);
+  readonly categoryOptions = ['Electrodomésticos', 'Tecnología', 'Celulares', 'Otros'];
   readonly isLoading = signal(true);
   readonly error = signal('');
   readonly categoryError = signal('');
@@ -34,10 +35,29 @@ export class HomeComponent implements OnInit {
   readonly skeletonSlots = [0, 1, 2, 3];
   private request = 0;
   private debounce: ReturnType<typeof setTimeout> | undefined;
-  constructor() { this.destroyRef.onDestroy(() => clearTimeout(this.debounce)); }
+  private realtimeRefresh: ReturnType<typeof setTimeout> | undefined;
+  constructor() {
+    this.destroyRef.onDestroy(() => {
+      clearTimeout(this.debounce);
+      clearTimeout(this.realtimeRefresh);
+    });
+  }
   async ngOnInit(): Promise<void> {
     this.meta.updateTag({ name: 'description', content: 'Explora electrodomésticos y productos para tu hogar y el campo. Consulta disponibilidad y compra por WhatsApp en CrediVentas.' });
     this.meta.updateTag({ name: 'robots', content: 'index,follow' });
+    const unsubscribe = this.service.subscribeToChanges(() => {
+      clearTimeout(this.realtimeRefresh);
+      this.realtimeRefresh = setTimeout(() => {
+        void this.loadCategories();
+        void this.loadProducts();
+        void this.service.getPage({ featuredOnly: true, pageSize: 4 }).then(result => {
+          if (this.destroyRef.destroyed) return;
+          this.hasEditorialSelection.set(result.products.length > 0);
+          this.featuredProducts.set(result.products.length ? result.products : this.products().slice(0, 4));
+        }).catch(() => undefined);
+      }, 150);
+    });
+    this.destroyRef.onDestroy(unsubscribe);
     void this.loadCategories();
     const [, featuredResult] = await Promise.allSettled([
       this.loadProducts(),

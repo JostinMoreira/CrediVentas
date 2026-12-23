@@ -1,7 +1,7 @@
 :host { display: block; position: sticky; top: 0; z-index: var(--z-header); }
 .navbar { padding: 8px 0; border-bottom: 1px solid var(--color-border); border-radius: 0; background: var(--color-card); }
 .navbar-container { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 4px 12px; }
-.logo { font-size: 1.3rem; font-weight: 800; color: var(--color-accent); white-space: nowrap; span { color: var(--color-primary); } }
+.logo { font-size: 1.3rem; font-weight: 800; color: var(--color-primary); white-space: nowrap; span { color: var(--color-foreground); } }
 .nav-actions { display: contents; }
 .catalog-link { grid-column: 1; grid-row: 2; }
 .nav-link { display: inline-flex; align-items: center; min-height: 44px; font-size: .8rem; font-weight: 600; }

@@ -38,7 +38,7 @@
         <div class="field">
           <label for="categoria">Categoría</label>
           <input id="categoria" class="input-field" list="categorias-sugeridas" formControlName="categoria" [attr.maxlength]="limits.category" placeholder="Elige o escribe una categoría" [attr.aria-invalid]="isFieldInvalid('categoria')" [attr.aria-describedby]="isFieldInvalid('categoria') ? 'categoria-error' : null">
-          <datalist id="categorias-sugeridas"><option>Maquinaria Agrícola</option><option>Electrodomésticos</option><option>Tecnología</option><option>Hogar</option></datalist>
+          <datalist id="categorias-sugeridas"><option>Electrodomésticos</option><option>Tecnología</option><option>Celulares</option><option>Maquinaria Agrícola</option><option>Hogar</option><option>Otros</option></datalist>
           @if (isFieldInvalid('categoria')) { <span class="error-text" id="categoria-error">Ingresa una categoría de hasta 80 caracteres.</span> }
         </div>
         <app-ui-input formControlName="precio" id="precio" label="Precio en dólares" type="number" step="0.01" min="0.01" max="999999999.99" placeholder="Ej.: 499.99" [error]="isFieldInvalid('precio') ? 'Ingresa un precio mayor que cero.' : ''" />
@@ -49,26 +49,33 @@
         @if (productService.editorialAvailable()) {
           <label class="checkbox-field"><input type="checkbox" formControlName="destacado"> Mostrar en productos destacados</label>
         }
-        @if (existingImages().length) {
-          <div class="field"><span class="input-label">Imágenes guardadas</span>
-            <div class="existing-images-grid">
-              @for (image of existingImages(); track image; let index = $index) {
-                <div class="existing-image-item">
-                  <img [src]="image" [alt]="'Imagen ' + (index + 1)" width="120" height="120">
-                  <button type="button" class="remove-img-btn" [attr.aria-label]="'Retirar imagen ' + (index + 1)" (click)="removeExistingImage(index)">×</button>
-                  @if (index === 0) { <span class="main-badge">Principal</span> }
-                </div>
-              }
-            </div>
-            <small>Los cambios en imágenes se aplican al guardar. La primera será la principal.</small>
-          </div>
-        }
         <div class="field">
           <label for="imagen">{{ isEditMode() ? 'Agregar imágenes' : 'Imágenes del producto' }}</label>
           <input id="imagen" type="file" [accept]="imageTypes" multiple (change)="onFileSelected($event)" aria-describedby="imagen-help">
           <small id="imagen-help">JPEG, PNG, WebP o AVIF. Hasta 20 MB por archivo y 10 imágenes en total.</small>
           @if (selectedFiles().length) { <small>{{ selectedFiles().length }} imágenes seleccionadas.</small> }
         </div>
+        @if (gallery().length) {
+          <div class="field"><span class="input-label">Orden de las imágenes</span>
+            <small>La primera imagen es la principal. Usa los controles para ordenar o elegir otra principal.</small>
+            <div class="existing-images-grid">
+              @for (image of gallery(); track image.url; let index = $index) {
+                <div class="gallery-item">
+                  <div class="existing-image-item">
+                    <img [src]="image.url" [alt]="'Imagen ' + (index + 1)" width="120" height="120">
+                    @if (index === 0) { <span class="main-badge">Principal</span> }
+                  </div>
+                  <div class="image-controls">
+                    <button type="button" [disabled]="index === 0" [attr.aria-label]="'Mover imagen ' + (index + 1) + ' a la izquierda'" (click)="moveImage(index, index - 1)">←</button>
+                    <button type="button" [disabled]="index === gallery().length - 1" [attr.aria-label]="'Mover imagen ' + (index + 1) + ' a la derecha'" (click)="moveImage(index, index + 1)">→</button>
+                    <button type="button" [attr.aria-label]="'Retirar imagen ' + (index + 1)" (click)="removeImage(index)">×</button>
+                  </div>
+                  @if (index > 0) { <button type="button" class="make-main" (click)="moveImage(index, 0)">Hacer principal</button> }
+                </div>
+              }
+            </div>
+          </div>
+        }
       </fieldset>
       @if (error()) { <p class="message error" role="alert">{{ error() }}</p> }
       <p class="save-status" role="status">{{ status() }}</p>

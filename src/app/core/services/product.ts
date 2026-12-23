@@ -9,6 +9,14 @@ export class ProductService {
   private catalogApiAvailable: boolean | undefined;
   constructor(private readonly supabaseService: SupabaseService) {}
 
+  subscribeToChanges(onChange: () => void): () => void {
+    const channel = this.supabaseService.client
+      .channel('public-productos-changes')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'productos' }, onChange)
+      .subscribe();
+    return () => { void this.supabaseService.client.removeChannel(channel); };
+  }
+
   async getPage(options: ProductQuery = {}): Promise<ProductPage> {
     const page = Math.max(0, Math.floor(options.page ?? 0));
     const pageSize = Math.min(50, Math.max(1, Math.floor(options.pageSize ?? 24)));
@@ -30,7 +38,8 @@ export class ProductService {
     if (options.featuredOnly) return { products: [], total: 0 };
     let query = this.supabaseService.client.from('productos').select('*', { count: 'exact' });
     if (publicOnly) query = query.eq('estado', 'Activo');
-    if (options.category) query = query.eq('categoria', options.category);
+    if (options.category === 'Otros') query = query.not('categoria', 'in', '(Electrodomésticos,Tecnología,Celulares)');
+    else if (options.category) query = query.eq('categoria', options.category);
     const search = (options.search ?? '').trim().slice(0, 120).replace(/[\\%_*(),."']/g, ' ').trim();
     if (search) query = query.or('nombre.ilike.%' + search + '%,categoria.ilike.%' + search + '%');
     const { data, count, error } = await query.order('nombre').order('id').range(start, start + pageSize - 1);
